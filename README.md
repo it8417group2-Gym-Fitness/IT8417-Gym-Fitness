@@ -25,3 +25,11 @@ Multi-Database Integration for Gym and Fitness Membership (**IT8417 Advanced Clo
 ```bash
 pip install -r streamlit/requirements.txt
 pip install -r mongodb/sync/requirements.txt
+## Integrated Streamlit Dashboard – Member D
+
+The integrated dashboard combines PostgreSQL, pgvector,
+Databricks and MongoDB functionality in one application.
+
+[Dashboard source code](streamlit/integrated/)
+
+[Installation and execution guide](streamlit/integrated/MEMBER_D_README.md)
