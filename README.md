@@ -25,7 +25,8 @@ Multi-Database Integration for Gym and Fitness Membership (**IT8417 Advanced Clo
 ```bash
 pip install -r streamlit/requirements.txt
 pip install -r mongodb/sync/requirements.txt
-```## Integrated Streamlit Dashboard – Member D
+```
+## Integrated Streamlit Dashboard – Member D
 
 The integrated dashboard combines PostgreSQL, pgvector,
 Databricks and MongoDB functionality in one application.
@@ -34,7 +35,6 @@ Databricks and MongoDB functionality in one application.
 
 [Installation and execution guide](streamlit/integrated/MEMBER_D_README.md)
 
-```
 Set environment variables / `.streamlit/secrets.toml` locally (`MONGODB_URI`, `MONGO_DB`, `SUPABASE_PG_DSN`), then run:
 ```bash
 python mongodb/sync/sync_mongo_to_pg.py
