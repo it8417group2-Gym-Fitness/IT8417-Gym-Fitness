@@ -1,2 +1,27 @@
 # IT8417-Gym-Fitness
-Multi-Database Integration for Gym and Fitness Membership
+
+Multi-Database Integration for Gym and Fitness Membership (**IT8417 Advanced Cloud Databases**).
+
+## Live Dashboard
+- **Streamlit App (MongoDB View):** https://it8417-gym-fitness-vcsyd42rz8ecsg5d3zcbcj.streamlit.app
+
+## Repository Structure
+- `mongodb/` — Member import, extension, CRUD, aggregation, and indexing scripts
+  - `import_members.py`
+  - `extend_members.py`
+  - `crud_operations.py`
+  - `aggregation.py`
+  - `indexing.py`
+- `mongodb/sync/` — MongoDB → PostgreSQL synchronization (`sync_mongo_to_pg.py`, `requirements.txt`)
+- `streamlit/` — Streamlit dashboard (`app.py`, `requirements.txt`)
+
+## Platform Access (Tutor / Group)
+- **Supabase PostgreSQL:** Project `it8417-gym-fitness` (`downtown_gym`, `suburb_branch`, `public.member_progress_summary`)
+- **MongoDB Atlas:** Org `it8417's Org`, Project `Project 0`, Cluster `GymFitnessCluster`, Database `gym_fitness`, Collection `member_progress` (unique index `member_id_1`)
+- **Databricks Warehouse:** *(Teammate to add workspace/catalog details)*
+- **GitHub & Streamlit:** Depersonalized group account credentials provided separately in the submission README.
+
+## How to Run Locally (No Secrets in Git)
+```bash
+pip install -r streamlit/requirements.txt
+pip install -r mongodb/sync/requirements.txt
