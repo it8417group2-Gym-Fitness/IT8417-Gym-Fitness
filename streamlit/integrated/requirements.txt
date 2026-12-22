@@ -1,0 +1,10 @@
+streamlit
+pandas
+psycopg[binary]
+python-dotenv
+pgvector
+sentence-transformers
+databricks-sql-connector
+plotly
+requests
+pymongo
