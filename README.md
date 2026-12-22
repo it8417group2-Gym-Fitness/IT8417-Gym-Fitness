@@ -33,3 +33,15 @@ Databricks and MongoDB functionality in one application.
 [Dashboard source code](streamlit/integrated/)
 
 [Installation and execution guide](streamlit/integrated/MEMBER_D_README.md)
+
+```
+Set environment variables / `.streamlit/secrets.toml` locally (`MONGODB_URI`, `MONGO_DB`, `SUPABASE_PG_DSN`), then run:
+```bash
+python mongodb/sync/sync_mongo_to_pg.py
+streamlit run streamlit/app.py
+```
+
+## Member C (MongoDB / NoSQL) Summary
+- Imported 26 members from PostgreSQL (`downtown_gym.member`) preserving `member_id`.
+- Extended member records with `workout_logs`, `kudos`, and `trainer_notes`.
+- Completed CRUD operations, aggregation pipeline (`workout_count`, `average_rating`, `kudos_count`), unique indexing (`member_id_1`), PostgreSQL sync, and deployed the MongoDB Streamlit view.
