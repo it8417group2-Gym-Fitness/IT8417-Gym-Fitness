@@ -1,5 +1,4 @@
 # Member B – Databricks Analytical Data Warehouse
-
 **Member:** Rabab Almakana  
 **Student ID:** 202202274  
 **Project:** Gym and Fitness Management System
@@ -9,7 +8,7 @@
 Databricks combines and analyses data from the Downtown and Suburb gym branches. The ETL pipeline extracts data from PostgreSQL, cleans and reconciles the data, and creates a star schema for analytical purposes.
 
 ## Access Instructions
-
+https://dbc-a8aa09c7-e61a.cloud.databricks.com/?o=7474647328829038S
 1. Open the team's Databricks workspace using the workspace link provided by the group.
 2. Sign in using the shared group account.
 3. Navigate to **Workspace** and open the project notebooks.
