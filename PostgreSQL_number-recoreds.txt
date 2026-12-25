@@ -1,0 +1,203 @@
+--------------------------------------------------
+        --- verify the number of records ---
+--------------------------------------------------
+
+select 'downtown_gym' as schema_name,
+       'membership_plan' as table_name,
+       count(*) as total_rows
+from downtown_gym.membership_plan
+
+union all
+
+select 'downtown_gym', 'trainer', count(*)
+from downtown_gym.trainer
+
+union all
+
+select 'downtown_gym', 'member', count(*)
+from downtown_gym.member
+
+union all
+
+select 'downtown_gym', 'class_schedule', count(*)
+from downtown_gym.class_schedule
+
+union all
+
+select 'downtown_gym', 'attendance', count(*)
+from downtown_gym.attendance
+
+union all
+
+select 'suburb_branch', 'instructor', count(*)
+from suburb_branch.instructor
+
+union all
+
+select 'suburb_branch', 'client', count(*)
+from suburb_branch.client
+
+union all
+
+select 'suburb_branch', 'session', count(*)
+from suburb_branch.session
+
+union all
+
+select 'suburb_branch', 'checkin', count(*)
+from suburb_branch.checkin;
+
+
+--- identify duplicate members using normalized email ---
+
+select
+    lower(trim(email)) as normalized_email,
+    count(*) as duplicate_count
+from downtown_gym.member
+where email is not null
+group by lower(trim(email))
+having count(*) > 1;
+
+
+--- identify duplicate clients using normalized email ---
+
+select
+    lower(trim(contact_email)) as normalized_email,
+    count(*) as duplicate_count
+from suburb_branch.client
+where contact_email is not null
+group by lower(trim(contact_email))
+having count(*) > 1;
+
+
+--- identify customers registered at both branches ---
+
+select distinct
+    lower(trim(m.email)) as email,
+    m.name as downtown_member,
+    c.client_name as suburb_client
+from downtown_gym.member m
+join suburb_branch.client c
+    on lower(trim(m.email)) =
+       lower(trim(c.contact_email));
+
+
+--- missing values in downtown members ---
+
+select member_id, name, email, phone, date_of_birth
+from downtown_gym.member
+where email is null
+   or phone is null
+   or date_of_birth is null;
+
+
+--- missing trainer experience ---
+
+select trainer_id, trainer_name, experience_years
+from downtown_gym.trainer
+where experience_years is null;
+
+
+--- missing class location ---
+
+select class_id, class_name, location
+from downtown_gym.class_schedule
+where location is null;
+
+
+--- missing client emails ---
+
+select client_id, client_name, contact_email
+from suburb_branch.client
+where contact_email is null;
+
+
+--- missing check-in status ---
+
+select checkin_id, client_id, session_name, checkin_status
+from suburb_branch.checkin
+where checkin_status is null;
+
+
+--- identify membership plans that do not exactly
+--- match the downtown reference membership plans ---
+
+select
+    c.client_id,
+    c.client_name,
+    c.current_plan
+from suburb_branch.client c
+left join downtown_gym.membership_plan mp
+    on c.current_plan = mp.plan_name
+where mp.plan_id is null;
+
+
+--- identify check-in session names that do not
+--- exactly match their scheduled session names ---
+
+select
+    c.checkin_id,
+    c.session_name as checkin_session,
+    s.session_name as scheduled_session
+from suburb_branch.checkin c
+join suburb_branch.session s
+    on lower(trim(c.session_name)) =
+       lower(trim(s.session_name))
+    and c.checkin_date_time::date = s.session_date
+    and c.checkin_date_time::time = s.session_time
+where c.session_name <> s.session_name;
+
+
+
+--- identify check-ins without a matching session ---
+
+select
+    c.checkin_id,
+    c.client_id,
+    c.session_name,
+    c.checkin_date_time
+from suburb_branch.checkin c
+left join suburb_branch.session s
+    on lower(trim(c.session_name)) =
+       lower(trim(s.session_name))
+    and c.checkin_date_time::date = s.session_date
+    and c.checkin_date_time::time = s.session_time
+where s.session_code is null;
+
+
+--- identify duplicate attendance events
+--- after normalizing member email ---
+
+select
+    lower(trim(m.email)) as normalized_email,
+    a.class_id,
+    a.attended_at,
+    count(*) as duplicate_count
+from downtown_gym.attendance a
+join downtown_gym.member m
+    on a.member_id = m.member_id
+where m.email is not null
+group by
+    lower(trim(m.email)),
+    a.class_id,
+    a.attended_at
+having count(*) > 1;
+
+
+--- identify duplicate check-in events
+--- after normalizing client email and session name ---
+
+select
+    lower(trim(c.contact_email)) as normalized_email,
+    lower(trim(k.session_name)) as normalized_session,
+    k.checkin_date_time,
+    count(*) as duplicate_count
+from suburb_branch.checkin k
+join suburb_branch.client c
+    on k.client_id = c.client_id
+where c.contact_email is not null
+group by
+    lower(trim(c.contact_email)),
+    lower(trim(k.session_name)),
+    k.checkin_date_time
+having count(*) > 1;

@@ -1,0 +1,201 @@
+---downtown_Gym querys---
+
+--- query 1: joins the member and membership-plan tables to show each member's plan and monthly fee---
+
+select
+    m.member_id,
+    m.name as member_name,
+    m.email,
+    mp.plan_name,
+    mp.monthly_fee,
+    mp.duration_months
+from downtown_gym.member m
+inner join downtown_gym.membership_plan mp
+    on m.plan_id = mp.plan_id
+order by mp.monthly_fee desc;
+
+
+--- query 2: attendance performance for each class ---
+
+select
+    cs.class_id,
+    cs.class_name,
+    t.trainer_name,
+    count(a.attendance_id) AS total_attendance_records,
+    count(*) filter (
+        where a.attendance_status = 'Present') as present_count,
+    count(*) filter (
+        where a.attendance_status = 'Absent') as absent_count,
+    count(*) filter (
+        where a.attendance_status = 'Late') as late_count
+from downtown_gym.class_schedule cs
+join downtown_gym.trainer t
+    on cs.trainer_id = t.trainer_id
+left join downtown_gym.attendance a
+    on cs.class_id = a.class_id
+group by cs.class_id, cs.class_name, t.trainer_name
+order by present_count DESC;
+
+
+--- query 3: create a view for member attendance reporting ---
+
+create or replace view downtown_gym.v_member_attendance_summary as
+
+select
+    m.member_id,
+    m.name as member_name,
+    mp.plan_name,
+
+    count(a.attendance_id) as total_records,
+
+    count(*) filter (
+        where a.attendance_status = 'Present'
+    ) as present_count,
+
+    count(*) filter (
+        where a.attendance_status = 'Absent'
+    ) as absent_count,
+
+    count(*) filter (
+        where a.attendance_status = 'Late'
+    ) as late_count
+
+from downtown_gym.member m
+
+join downtown_gym.membership_plan mp
+    on m.plan_id = mp.plan_id
+
+left join downtown_gym.attendance a
+    on m.member_id = a.member_id
+
+group by m.member_id, m.name, mp.plan_name;
+
+
+--- test the view ---
+
+select *
+from downtown_gym.v_member_attendance_summary
+order by present_count desc;
+
+
+
+
+--- suburb_branch querys ---
+
+
+--- query 1: number of clients on each membership plan ---
+
+select
+    current_plan,
+    count(*) as total_clients
+from suburb_branch.client
+group by current_plan
+order by total_clients desc;
+
+
+--- query 2: sessions, instructors and check-in information ---
+
+select
+    s.session_code,
+    s.session_name,
+    s.session_date,
+    s.session_time,
+    i.instructor_name,
+
+    count(c.checkin_id) as total_checkins,
+
+    count(*) filter (
+        where c.checkin_status = 'checked_in'
+    ) as checked_in_count,
+
+    count(*) filter (
+        where c.checkin_status = 'no_show'
+    ) as no_show_count,
+
+    count(*) filter (
+        where c.checkin_status = 'denied'
+    ) as denied_count,
+
+    count(*) filter (
+        where c.checkin_status = 'late_cancel'
+    ) as late_cancel_count,
+
+    count(c.checkin_id) filter (
+        where c.checkin_status is null
+    ) as unknown_status_count
+
+from suburb_branch.session s
+
+join suburb_branch.instructor i
+    on s.inst_id = i.inst_id
+
+left join suburb_branch.checkin c
+    on lower(trim(s.session_name)) =
+       lower(trim(c.session_name))
+
+    and s.session_date = c.checkin_date_time::date
+
+    and s.session_time = c.checkin_date_time::time
+
+group by
+    s.session_code,
+    s.session_name,
+    s.session_date,
+    s.session_time,
+    i.instructor_name
+
+order by checked_in_count desc;
+
+
+--- query 3: create a view for client check-in reporting ---
+
+create or replace view suburb_branch.v_client_checkin_summary as
+
+select
+    c.client_id,
+    c.client_name,
+    c.current_plan,
+
+    count(k.checkin_id) as total_checkin_records,
+
+    count(*) filter (
+        where k.checkin_status = 'checked_in'
+    ) as checked_in_count,
+
+    count(*) filter (
+        where k.checkin_status = 'no_show'
+    ) as no_show_count,
+
+    count(*) filter (
+        where k.checkin_status = 'denied'
+    ) as denied_count,
+
+    count(*) filter (
+        where k.checkin_status = 'late_cancel'
+    ) as late_cancel_count,
+
+    count(k.checkin_id) filter (
+        where k.checkin_status is null
+    ) as unknown_status_count
+
+from suburb_branch.client c
+
+left join suburb_branch.checkin k
+    on c.client_id = k.client_id
+
+group by
+    c.client_id,
+    c.client_name,
+    c.current_plan;
+
+
+--- test the view ---
+
+select *
+from suburb_branch.v_client_checkin_summary
+order by checked_in_count desc;
+
+
+
+
+

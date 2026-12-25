@@ -1,0 +1,129 @@
+------------------------------------
+       ---downtown_gym CRUD---
+------------------------------------
+
+--- create: add a new member ---
+
+insert into downtown_gym.member
+(name, join_date, email, phone, date_of_birth,
+ referral_source, emergency_contact, plan_id)
+values
+('CRUD Test Member', CURRENT_DATE,
+ 'crud.member@example.com', 'DEMO-CRUD',
+ '2000-01-01', 'Website', 'EC-DEMO', 1);
+
+
+--- read: display the new member and their plan ---
+
+select
+    m.member_id,
+    m.name,
+    m.email,
+    mp.plan_name,
+    mp.monthly_fee
+from downtown_gym.member m
+join downtown_gym.membership_plan mp
+    on m.plan_id = mp.plan_id
+where m.email = 'crud.member@example.com';
+
+
+--- update: change the member's phone number ---
+
+update downtown_gym.member
+set phone = '30600000'
+where email = 'crud.member@example.com';
+
+
+--- read again: check the updated number ---
+
+select name, phone
+from downtown_gym.member
+where email = 'crud.member@example.com';
+
+
+--- delete: delete the test member ---
+
+delete from downtown_gym.member
+where email = 'crud.member@example.com';
+
+
+--- verify that the member was deleted ---
+
+select *
+from downtown_gym.member
+where email = 'crud.member@example.com';
+
+
+
+------------------------------------
+       ---suburb_branch CRUD---
+------------------------------------
+
+--- create: add a new client ---
+
+insert into suburb_branch.client
+(client_name, contact_email, signup_date,
+ current_plan, mobile_number, waiver_code,
+ marketing_opt_in)
+values
+('CRUD Test Client', 'crud.client@example.com',
+ CURRENT_DATE, 'Premium Monthly',
+ '37770000', 'W9999', TRUE)
+returning client_id;
+
+
+--- read: find the new client ---
+
+select *
+from suburb_branch.client
+where contact_email = 'crud.client@example.com'
+  and client_name = 'CRUD Test Client';
+
+
+--- update: change the client's plan ---
+
+update suburb_branch.client
+set current_plan = 'Family Monthly'
+where contact_email = 'crud.client@example.com'
+  and client_name = 'CRUD Test Client';
+
+
+--- read again: check the updated plan ---
+
+select client_id, client_name, current_plan
+from suburb_branch.client
+where contact_email = 'crud.client@example.com'
+  and client_name = 'CRUD Test Client';
+
+
+--- delete: delete the test client ---
+
+delete from suburb_branch.client
+where contact_email = 'crud.client@example.com'
+  and client_name = 'CRUD Test Client';
+
+
+--- verify that the client was deleted ---
+
+select *
+from suburb_branch.client
+where contact_email = 'crud.client@example.com'
+  and client_name = 'CRUD Test Client';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

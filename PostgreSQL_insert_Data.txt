@@ -1,0 +1,926 @@
+--------------------------------------------------
+          --- downtown_gym.membership_plan ---
+                   --- 25 rows ---
+--------------------------------------------------
+
+insert into downtown_gym.membership_plan
+(plan_name, monthly_fee, duration_months,
+ freeze_allowed, cancellation_policy)
+values
+
+('Basic Monthly', 15.00, 1, false, 'No refund'),
+('Basic Quarterly', 14.00, 3, false, '7 days notice'),
+('Basic Semiannual', 13.00, 6, true, '14 days notice'),
+('Basic Annual', 12.00, 12, true, '30 days notice'),
+
+('Standard Monthly', 20.00, 1, false, 'No refund'),
+('Standard Quarterly', 19.00, 3, true, '7 days notice'),
+('Standard Semiannual', 18.00, 6, true, '14 days notice'),
+('Standard Annual', 17.00, 12, true, '30 days notice'),
+
+('Premium Monthly', 30.00, 1, true, '7 days notice'),
+('Premium Quarterly', 28.00, 3, true, '7 days notice'),
+('Premium Semiannual', 26.00, 6, true, '14 days notice'),
+('Premium Annual', 25.00, 12, true, '30 days notice'),
+
+('Student Monthly', 10.00, 1, false, 'No refund'),
+('Student Quarterly', 9.00, 3, false, '7 days notice'),
+('Student Annual', 8.00, 12, true, '30 days notice'),
+
+('Family Monthly', 45.00, 1, true, '7 days notice'),
+('Family Quarterly', 42.00, 3, true, '14 days notice'),
+('Family Annual', 38.00, 12, true, '30 days notice'),
+
+('Corporate Monthly', 18.00, 1, false, '7 days notice'),
+('Corporate Annual', 15.00, 12, true, '30 days notice'),
+
+('Weekend Monthly', 8.00, 1, false, 'No refund'),
+('Morning Monthly', 12.00, 1, false, 'No refund'),
+('Evening Monthly', 14.00, 1, false, 'No refund'),
+('VIP Monthly', 50.00, 1, true, '7 days notice'),
+('VIP Annual', 45.00, 12, true, '30 days notice');
+
+
+--- verify membership plans ---
+
+select *
+from downtown_gym.membership_plan
+order by plan_id;
+
+--------------------------------------------------
+             --- downtown_gym.trainer ---
+                   --- 25 rows ---
+--------------------------------------------------
+
+insert into downtown_gym.trainer
+(trainer_name, specialization, experience_years,
+ hire_date, availability_status, languages_spoken)
+values
+
+('Ahmed Hassan', 'Strength Training', 8,
+ '2020-01-15', 'Available', 'Arabic, English'),
+
+('Sara Ali', 'Yoga', 6,
+ '2021-02-10', 'Available', 'Arabic, English'),
+
+('Mohammed Khalid', 'Cardio', 5,
+ '2022-03-12', 'Available', 'Arabic'),
+
+('Fatima Ahmed', 'Pilates', 7,
+ '2020-04-18', 'Available', 'Arabic, English'),
+
+('Omar Yousif', 'HIIT', 4,
+ '2023-05-20', 'Available', 'English'),
+
+('Noor Salman', 'Zumba', 5,
+ '2021-06-11', 'Available', 'Arabic, English'),
+
+('Hassan Adel', 'CrossFit', 9,
+ '2019-07-14', 'Available', 'Arabic'),
+
+('Maryam Isa', 'Flexibility', 3,
+ '2023-08-16', 'Available', 'Arabic'),
+
+('Ali Nasser', 'Boxing', 8,
+ '2020-09-19', 'Available', 'Arabic, English'),
+
+('Huda Ibrahim', 'Aerobics', 6,
+ '2021-10-22', 'Available', 'English'),
+
+('Yousif Jassim', 'Weightlifting', 10,
+ '2018-11-13', 'Available', 'Arabic'),
+
+('Zainab Mahmood', 'Yoga', 4,
+ '2022-12-10', 'Available', 'Arabic, English'),
+
+('Khalid Sami', 'Cycling', 5,
+ '2022-01-17', 'Available', 'English'),
+
+('Aisha Hamad', 'Pilates', 6,
+ '2021-02-18', 'Available', 'Arabic'),
+
+('Salman Rashid', 'Functional Training', 7,
+ '2020-03-19', 'Available', 'Arabic'),
+
+('Mariam Saleh', 'Dance Fitness', 3,
+ '2023-04-20', 'Available', 'Arabic, English'),
+
+('Abdulla Faisal', 'Endurance Training', 6,
+ '2021-05-21', 'Available', 'English'),
+
+('Reem Hasan', 'Core Training', 4,
+ '2022-06-22', 'Available', 'Arabic'),
+
+('Sayed Ahmed', 'Circuit Training', 8,
+ '2020-07-23', 'Available', 'Arabic'),
+
+('Dana Ali', 'Meditation', 5,
+ '2022-08-24', 'Available', 'Arabic, English'),
+
+-- INCONSISTENT VALUE: lowercase specialization
+-- 'cardio' should be standardized to 'Cardio' during ETL
+('Hamad Adel', 'cardio', 4,
+ '2023-09-25', 'Available', 'Arabic'),
+
+-- INCONSISTENT VALUE: extra spaces in specialization
+('Amal Nasser', ' Yoga ', 5,
+ '2022-10-26', 'Available', 'English'),
+
+-- MISSING VALUE: experience_years
+('Faisal Omar', 'Strength Training', NULL,
+ '2024-01-12', 'Available', 'Arabic'),
+
+('Lulwa Sami', 'Mobility Training', 3,
+ '2023-11-27', 'On Leave', 'Arabic'),
+
+-- MISSING VALUE: experience_years
+('Nasser Isa', 'Personal Training', NULL,
+ '2024-02-15', 'Available', 'English');
+
+
+--- verify trainers ---
+
+select *
+from downtown_gym.trainer
+order by trainer_id;
+
+--------------------------------------------------
+             --- downtown_gym.member ---
+                   --- 26 rows ---
+--------------------------------------------------
+
+insert into downtown_gym.member
+(name, join_date, email, phone, date_of_birth,
+ referral_source, emergency_contact, plan_id)
+values
+
+-- CROSS-SCHEMA DUPLICATE:
+-- Ahmed Ali also exists in suburb_branch.client
+('Ahmed Ali', '2025-01-10', 'ahmed.ali@example.com',
+ 'DEMO-M001', '1998-05-12', 'Instagram', 'EC001', 1),
+
+-- CROSS-SCHEMA DUPLICATE:
+-- Sara Hassan also exists in suburb_branch.client
+('Sara Hassan', '2025-01-12', 'sara.hassan@example.com',
+ 'DEMO-M002', '2000-03-15', 'Friend', 'EC002', 9),
+
+-- CROSS-SCHEMA DUPLICATE:
+-- Mohammed Isa also exists in suburb_branch.client
+('Mohammed Isa', '2025-02-01', 'mohammed.isa@example.com',
+ 'DEMO-M003', '1995-07-20', 'Website', 'EC003', 5),
+
+('Fatima Ali', '2025-02-05', 'fatima.ali@example.com',
+ 'DEMO-M004', '2001-02-11', 'Instagram', 'EC004', 13),
+
+('Omar Hassan', '2025-02-10', 'omar.hassan@example.com',
+ 'DEMO-M005', '1997-08-14', 'Friend', 'EC005', 2),
+
+('Noor Ahmed', '2025-03-01', 'noor.ahmed@example.com',
+ 'DEMO-M006', '2002-01-19', 'Website', 'EC006', 14),
+
+('Hassan Khalid', '2025-03-05', 'hassan.khalid@example.com',
+ 'DEMO-M007', '1994-06-22', 'Instagram', 'EC007', 10),
+
+('Maryam Yousif', '2025-03-10', 'maryam.yousif@example.com',
+ 'DEMO-M008', '1999-09-13', 'Friend', 'EC008', 6),
+
+('Ali Salman', '2025-04-01', 'ali.salman@example.com',
+ 'DEMO-M009', '1996-04-17', 'Website', 'EC009', 11),
+
+('Huda Nasser', '2025-04-05', 'huda.nasser@example.com',
+ 'DEMO-M010', '2000-11-25', 'Instagram', 'EC010', 15),
+
+('Yousif Adel', '2025-04-10', 'yousif.adel@example.com',
+ 'DEMO-M011', '1993-12-18', 'Friend', 'EC011', 16),
+
+('Zainab Isa', '2025-05-01', 'zainab.isa@example.com',
+ 'DEMO-M012', '2001-05-10', 'Website', 'EC012', 7),
+
+('Khalid Ahmed', '2025-05-05', 'khalid.ahmed@example.com',
+ 'DEMO-M013', '1998-07-14', 'Instagram', 'EC013', 17),
+
+('Aisha Hassan', '2025-05-10', 'aisha.hassan@example.com',
+ 'DEMO-M014', '1997-02-20', 'Friend', 'EC014', 18),
+
+('Salman Ali', '2025-06-01', 'salman.ali@example.com',
+ 'DEMO-M015', '1995-09-15', 'Website', 'EC015', 19),
+
+('Mariam Ahmed', '2025-06-05', 'mariam.ahmed@example.com',
+ 'DEMO-M016', '2002-08-12', 'Instagram', 'EC016', 20),
+
+('Abdulla Isa', '2025-06-10', 'abdulla.isa@example.com',
+ 'DEMO-M017', '1996-03-18', 'Friend', 'EC017', 21),
+
+('Reem Ali', '2025-07-01', 'reem.ali@example.com',
+ 'DEMO-M018', '1999-06-25', 'Website', 'EC018', 22),
+
+('Sayed Hassan', '2025-07-05', 'sayed.hassan@example.com',
+ 'DEMO-M019', '1994-01-11', 'Instagram', 'EC019', 23),
+
+('Dana Ahmed', '2025-07-10', 'dana.ahmed@example.com',
+ 'DEMO-M020', '2000-10-22', 'Friend', 'EC020', 24),
+
+-- MISSING VALUE: phone number
+('Hamad Ali', '2025-08-01', 'hamad.ali@example.com',
+ NULL, '1998-12-10', 'Website', 'EC021', 25),
+
+-- MISSING VALUE: email address
+('Amal Hassan', '2025-08-05', NULL,
+ 'DEMO-M022', '2001-04-15', 'Instagram', 'EC022', 3),
+
+-- MISSING VALUE: date_of_birth
+('Faisal Ahmed', '2025-08-10', 'faisal.ahmed@example.com',
+ 'DEMO-M023', NULL, 'Friend', 'EC023', 4),
+
+-- INCONSISTENT VALUE: uppercase email
+('Lulwa Ali', '2025-09-01', 'LULWA.ALI@EXAMPLE.COM',
+ 'DEMO-M024', '2002-07-17', 'Website', 'EC024', 8),
+
+-- INCONSISTENT VALUE: extra spaces in member name
+(' Nasser Hassan ', '2025-09-05', 'nasser.hassan@example.com',
+ 'DEMO-M025', '1997-05-13', 'Instagram', 'EC025', 12),
+
+-- DUPLICATE RECORD: same person as member_id 1
+-- Email capitalization differs, allowing insertion
+-- under the normal case-sensitive UNIQUE constraint
+('Ahmed Ali', '2025-01-10', 'AHMED.ALI@EXAMPLE.COM',
+ 'DEMO-M001', '1998-05-12', 'Instagram', 'EC001', 1);
+
+
+--- verify members ---
+
+select *
+from downtown_gym.member
+order by member_id;
+
+
+--------------------------------------------------
+          --- downtown_gym.class_schedule ---
+                   --- 25 rows ---
+--------------------------------------------------
+
+insert into downtown_gym.class_schedule
+(class_name, schedule_time, location, capacity,
+ description, trainer_id, difficulty_level,
+ required_equipment)
+values
+
+('Strength Training', '2026-11-01 09:00:00', 'Studio A', 20,
+ 'Resistance training using weights to build muscle strength and improve overall fitness.',
+ 1, 'Intermediate', 'Dumbbells'),
+
+('Morning Yoga', '2026-11-01 08:00:00', 'Studio B', 25,
+ 'Gentle morning yoga combining breathing exercises, stretching and balance to reduce stress.',
+ 2, 'Beginner', 'Yoga Mat'),
+
+('Cardio Blast', '2026-11-02 10:00:00', 'Main Hall', 30,
+ 'Energetic cardiovascular exercises designed to improve heart health and endurance.',
+ 3, 'Intermediate', 'Exercise Mat'),
+
+('Pilates', '2026-11-02 11:00:00', 'Studio B', 20,
+ 'Low-impact controlled movements targeting core strength, posture and flexibility.',
+ 4, 'Beginner', 'Pilates Mat'),
+
+('Morning HIIT', '2026-11-03 07:00:00', 'Studio A', 20,
+ 'High-intensity morning class combining fast cardio intervals and bodyweight exercises.',
+ 5, 'Advanced', 'Exercise Mat'),
+
+('Zumba', '2026-11-03 17:00:00', 'Main Hall', 35,
+ 'Fun dance-based cardiovascular workout using energetic music and rhythmic movements.',
+ 6, 'Beginner', 'None'),
+
+('CrossFit', '2026-11-04 09:00:00', 'Studio A', 15,
+ 'High-intensity functional movements combining strength, endurance and conditioning.',
+ 7, 'Advanced', 'Kettlebells'),
+
+('Flexibility Training', '2026-11-04 11:00:00', 'Studio B', 20,
+ 'Full-body stretching exercises to improve joint mobility and muscle flexibility.',
+ 8, 'Beginner', 'Exercise Mat'),
+
+('Boxing Fitness', '2026-11-05 16:00:00', 'Studio A', 18,
+ 'Boxing-inspired fitness session developing coordination, stamina and upper-body strength.',
+ 9, 'Intermediate', 'Boxing Gloves'),
+
+('Aerobics', '2026-11-05 18:00:00', 'Main Hall', 30,
+ 'Moderate-intensity aerobic movements designed to improve cardiovascular fitness.',
+ 10, 'Beginner', 'None'),
+
+('Weightlifting', '2026-11-06 09:00:00', 'Studio A', 15,
+ 'Structured weightlifting exercises focusing on muscle development and lifting technique.',
+ 11, 'Advanced', 'Barbell'),
+
+('Evening Yoga', '2026-11-06 19:00:00', 'Studio B', 25,
+ 'Relaxing evening yoga session focusing on breathing, flexibility and stress relief.',
+ 12, 'Beginner', 'Yoga Mat'),
+
+('Indoor Cycling', '2026-11-07 10:00:00', 'Cycling Room', 20,
+ 'Indoor cycling workout using interval training to strengthen legs and improve endurance.',
+ 13, 'Intermediate', 'Stationary Bike'),
+
+('Advanced Pilates', '2026-11-07 12:00:00', 'Studio B', 18,
+ 'Advanced Pilates exercises developing core stability, balance and muscular control.',
+ 14, 'Advanced', 'Pilates Mat'),
+
+('Functional Fitness', '2026-11-08 09:00:00', 'Studio A', 20,
+ 'Practical movement exercises improving strength and mobility for everyday activities.',
+ 15, 'Intermediate', 'Resistance Bands'),
+
+('Dance Fitness', '2026-11-08 17:00:00', 'Main Hall', 30,
+ 'Enjoyable dance workout combining music, coordination and cardiovascular exercise.',
+ 16, 'Beginner', 'None'),
+
+('Endurance Training', '2026-11-09 08:00:00', 'Studio A', 20,
+ 'Sustained cardiovascular activities designed to improve stamina and aerobic endurance.',
+ 17, 'Intermediate', 'Exercise Mat'),
+
+('Core Workout', '2026-11-09 10:00:00', 'Studio B', 25,
+ 'Targeted abdominal and lower-back exercises improving core strength and stability.',
+ 18, 'Intermediate', 'Exercise Mat'),
+
+('Circuit Training', '2026-11-10 09:00:00', 'Studio A', 20,
+ 'Rotating exercise stations combining cardiovascular training and muscular endurance.',
+ 19, 'Intermediate', 'Dumbbells'),
+
+('Meditation', '2026-11-10 18:00:00', 'Studio B', 25,
+ 'Guided mindfulness and breathing exercises promoting relaxation and mental wellbeing.',
+ 20, 'Beginner', 'Yoga Mat'),
+
+-- INCONSISTENT VALUE: lowercase location
+-- 'main hall' should be standardized to 'Main Hall'
+('Cardio Express', '2026-11-11 07:00:00', 'main hall', 25,
+ 'Short energetic morning cardio workout for improving fitness and burning calories.',
+ 21, 'Intermediate', 'None'),
+
+-- INCONSISTENT VALUE: extra spaces in location
+('Power Yoga', '2026-11-11 09:00:00', ' Studio B ', 20,
+ 'Dynamic yoga movements combining flexibility, balance and muscular strength.',
+ 22, 'Intermediate', 'Yoga Mat'),
+
+('Full Body Strength', '2026-11-12 10:00:00', 'Studio A', 20,
+ 'Full-body resistance workout targeting major muscle groups using free weights.',
+ 23, 'Intermediate', 'Dumbbells'),
+
+-- MISSING VALUE: class location
+('Mobility Training', '2026-11-12 12:00:00', NULL, 15,
+ 'Gentle mobility exercises improving joint movement and reducing muscular stiffness.',
+ 24, 'Beginner', 'Resistance Bands'),
+
+('Personal Fitness', '2026-11-13 09:00:00', 'Studio A', 10,
+ 'Small-group fitness coaching focusing on personalized strength and conditioning goals.',
+ 25, 'Beginner', 'Dumbbells');
+
+
+--- verify class schedules ---
+
+select *
+from downtown_gym.class_schedule
+order by class_id;
+
+--------------------------------------------------
+           --- downtown_gym.attendance ---
+                   --- 30 rows ---
+--------------------------------------------------
+
+insert into downtown_gym.attendance
+(member_id, class_id, attended_at, attendance_status,
+ device_checked_in, staff_notes)
+values
+
+(1, 1, '2026-11-01 09:00:00',
+ 'Present', 'Tablet', NULL),
+
+(2, 2, '2026-11-01 08:00:00',
+ 'Present', 'Mobile', NULL),
+
+(3, 3, '2026-11-02 10:10:00',
+ 'Late', 'Tablet', 'Late arrival'),
+
+(4, 4, '2026-11-02 11:00:00',
+ 'Absent', NULL, 'Did not attend'),
+
+(5, 5, '2026-11-03 07:00:00',
+ 'Present', 'Mobile', NULL),
+
+(6, 6, '2026-11-03 17:00:00',
+ 'Present', 'Tablet', NULL),
+
+(7, 7, '2026-11-04 09:00:00',
+ 'Present', 'Mobile', NULL),
+
+(8, 8, '2026-11-04 11:05:00',
+ 'Late', 'Tablet', 'Late arrival'),
+
+(9, 9, '2026-11-05 16:00:00',
+ 'Present', 'Tablet', NULL),
+
+(10, 10, '2026-11-05 18:00:00',
+ 'Absent', NULL, 'Did not attend'),
+
+(11, 11, '2026-11-06 09:00:00',
+ 'Present', 'Mobile', NULL),
+
+(12, 12, '2026-11-06 19:00:00',
+ 'Present', 'Tablet', NULL),
+
+(13, 13, '2026-11-07 10:00:00',
+ 'Present', 'Mobile', NULL),
+
+(14, 14, '2026-11-07 12:10:00',
+ 'Late', 'Tablet', 'Late arrival'),
+
+(15, 15, '2026-11-08 09:00:00',
+ 'Present', 'Mobile', NULL),
+
+(16, 16, '2026-11-08 17:00:00',
+ 'Present', 'Tablet', NULL),
+
+(17, 17, '2026-11-09 08:00:00',
+ 'Absent', NULL, 'Did not attend'),
+
+(18, 18, '2026-11-09 10:00:00',
+ 'Present', 'Mobile', NULL),
+
+(19, 19, '2026-11-10 09:00:00',
+ 'Present', 'Tablet', NULL),
+
+(20, 20, '2026-11-10 18:00:00',
+ 'Present', 'Mobile', NULL),
+
+(21, 21, '2026-11-11 07:05:00',
+ 'Late', 'Tablet', 'Late arrival'),
+
+(22, 22, '2026-11-11 09:00:00',
+ 'Present', 'Mobile', NULL),
+
+(23, 23, '2026-11-12 10:00:00',
+ 'Present', 'Tablet', NULL),
+
+(24, 24, '2026-11-12 12:00:00',
+ 'Absent', NULL, 'Did not attend'),
+
+(25, 25, '2026-11-13 09:00:00',
+ 'Present', 'Mobile', NULL),
+
+-- ADDITIONAL ATTENDANCE:
+-- Members can attend more than one scheduled class
+
+(1, 5, '2026-11-03 07:00:00',
+ 'Present', 'Tablet', NULL),
+
+(2, 12, '2026-11-06 19:00:00',
+ 'Present', 'Mobile', NULL),
+
+(3, 13, '2026-11-07 10:00:00',
+ 'Present', 'Tablet', NULL),
+
+(5, 7, '2026-11-04 09:00:00',
+ 'Present', 'Mobile', NULL),
+
+-- DUPLICATE BUSINESS RECORD:
+-- member_id 26 represents the same person as member_id 1
+-- Same class and attendance timestamp as attendance_id 1
+-- Different member_id avoids the composite UNIQUE violation
+
+(26, 1, '2026-11-01 09:00:00',
+ 'Present', 'Tablet', NULL);
+
+
+--- verify attendance ---
+
+select *
+from downtown_gym.attendance
+order by attendance_id;
+
+
+
+--------------------------------------------------
+           --- suburb_branch.instructor ---
+                   --- 25 rows ---
+--------------------------------------------------
+
+insert into suburb_branch.instructor
+(specialization, instructor_name, certification,
+ contact_number, preferred_shift, availability_status)
+values
+
+('Yoga', 'Hala Ahmed', 'Yoga Instructor',
+ 'DEMO-I001', 'Morning', 'Available'),
+
+('Cardio', 'Ahmed Nasser', 'Fitness Trainer',
+ 'DEMO-I002', 'Morning', 'Available'),
+
+('Strength Training', 'Omar Ali', 'Personal Trainer',
+ 'DEMO-I003', 'Evening', 'Available'),
+
+('Pilates', 'Sara Mahmood', 'Pilates Instructor',
+ 'DEMO-I004', 'Morning', 'Available'),
+
+('HIIT', 'Khalid Hassan', 'Group Fitness',
+ 'DEMO-I005', 'Morning', 'Available'),
+
+('Zumba', 'Noor Isa', 'Dance Fitness',
+ 'DEMO-I006', 'Evening', 'Available'),
+
+('Boxing', 'Ali Ahmed', 'Boxing Coach',
+ 'DEMO-I007', 'Evening', 'Available'),
+
+('Cycling', 'Hassan Salman', 'Cycling Instructor',
+ 'DEMO-I008', 'Morning', 'Available'),
+
+('Aerobics', 'Fatima Hassan', 'Group Fitness',
+ 'DEMO-I009', 'Evening', 'Available'),
+
+('Flexibility', 'Maryam Ali', 'Mobility Coach',
+ 'DEMO-I010', 'Morning', 'Available'),
+
+('Weightlifting', 'Yousif Ahmed', 'Strength Coach',
+ 'DEMO-I011', 'Evening', 'Available'),
+
+('Yoga', 'Zainab Ali', 'Yoga Instructor',
+ 'DEMO-I012', 'Evening', 'Available'),
+
+('CrossFit', 'Salman Isa', 'Functional Fitness',
+ 'DEMO-I013', 'Morning', 'Available'),
+
+('Core Training', 'Aisha Ahmed', 'Personal Trainer',
+ 'DEMO-I014', 'Morning', 'Available'),
+
+('Functional Training', 'Faisal Ali', 'Fitness Trainer',
+ 'DEMO-I015', 'Evening', 'Available'),
+
+('Dance Fitness', 'Dana Hassan', 'Dance Instructor',
+ 'DEMO-I016', 'Evening', 'Available'),
+
+('Endurance Training', 'Abdulla Ahmed', 'Fitness Trainer',
+ 'DEMO-I017', 'Morning', 'Available'),
+
+('Meditation', 'Reem Isa', 'Mindfulness Coach',
+ 'DEMO-I018', 'Evening', 'Available'),
+
+('Circuit Training', 'Hamad Ali', 'Group Fitness',
+ 'DEMO-I019', 'Morning', 'Available'),
+
+('Mobility Training', 'Amal Hassan', 'Mobility Coach',
+ 'DEMO-I020', 'Morning', 'Available'),
+
+-- INCONSISTENT VALUE: lowercase specialization
+('cardio', 'Nasser Ahmed', 'Fitness Trainer',
+ 'DEMO-I021', 'Morning', 'Available'),
+
+-- INCONSISTENT VALUE: extra spaces in specialization
+(' Yoga ', 'Lulwa Ali', 'Yoga Instructor',
+ 'DEMO-I022', 'Evening', 'Available'),
+
+('Pilates', 'Huda Isa', 'Pilates Instructor',
+ 'DEMO-I023', 'Morning', 'Available'),
+
+('Strength Training', 'Sayed Hassan', 'Strength Coach',
+ 'DEMO-I024', 'Evening', 'On Leave'),
+
+('Personal Training', 'Mariam Ali', 'Personal Trainer',
+ 'DEMO-I025', 'Morning', 'Available');
+
+
+--- verify instructors ---
+
+select *
+from suburb_branch.instructor
+order by inst_id;
+
+--------------------------------------------------
+             --- suburb_branch.client ---
+                   --- 26 rows ---
+--------------------------------------------------
+
+insert into suburb_branch.client
+(client_name, contact_email, signup_date, current_plan,
+ mobile_number, waiver_code, marketing_opt_in)
+values
+
+-- CROSS-SCHEMA DUPLICATE:
+-- Same person as downtown_gym.member_id 1
+('Ahmed Ali', 'ahmed.ali@example.com', '2025-03-01',
+ 'Basic Monthly', 'DEMO-M001', 'W001', true),
+
+-- CROSS-SCHEMA DUPLICATE:
+-- Same person as downtown_gym.member_id 2
+('Sara Hassan', 'sara.hassan@example.com', '2025-03-05',
+ 'Premium Monthly', 'DEMO-M002', 'W002', true),
+
+-- CROSS-SCHEMA DUPLICATE:
+-- Same person as downtown_gym.member_id 3
+('Mohammed Isa', 'mohammed.isa@example.com', '2025-03-10',
+ 'Standard Monthly', 'DEMO-M003', 'W003', false),
+
+('Hala Ali', 'hala.ali@example.com', '2025-04-01',
+ 'Basic Quarterly', 'DEMO-C004', 'W004', true),
+
+('Ahmed Jassim', 'ahmed.jassim@example.com', '2025-04-05',
+ 'Student Monthly', 'DEMO-C005', 'W005', true),
+
+('Sara Khalid', 'sara.khalid@example.com', '2025-04-10',
+ 'Premium Annual', 'DEMO-C006', 'W006', false),
+
+('Omar Isa', 'omar.isa@example.com', '2025-05-01',
+ 'Standard Annual', 'DEMO-C007', 'W007', true),
+
+('Fatima Salman', 'fatima.salman@example.com', '2025-05-05',
+ 'Family Monthly', 'DEMO-C008', 'W008', true),
+
+('Noor Khalid', 'noor.khalid@example.com', '2025-05-10',
+ 'Student Annual', 'DEMO-C009', 'W009', false),
+
+('Ali Jassim', 'ali.jassim@example.com', '2025-06-01',
+ 'Basic Annual', 'DEMO-C010', 'W010', true),
+
+('Hassan Sami', 'hassan.sami@example.com', '2025-06-05',
+ 'Corporate Monthly', 'DEMO-C011', 'W011', true),
+
+('Maryam Adel', 'maryam.adel@example.com', '2025-06-10',
+ 'Family Annual', 'DEMO-C012', 'W012', false),
+
+('Khalid Isa', 'khalid.isa@example.com', '2025-07-01',
+ 'Weekend Monthly', 'DEMO-C013', 'W013', true),
+
+('Zainab Salman', 'zainab.salman@example.com', '2025-07-05',
+ 'Morning Monthly', 'DEMO-C014', 'W014', true),
+
+('Yousif Nasser', 'yousif.nasser@example.com', '2025-07-10',
+ 'Evening Monthly', 'DEMO-C015', 'W015', false),
+
+('Aisha Ali', 'aisha.ali@example.com', '2025-08-01',
+ 'VIP Monthly', 'DEMO-C016', 'W016', true),
+
+('Salman Adel', 'salman.adel@example.com', '2025-08-05',
+ 'Premium Quarterly', 'DEMO-C017', 'W017', true),
+
+('Dana Isa', 'dana.isa@example.com', '2025-08-10',
+ 'Standard Quarterly', 'DEMO-C018', 'W018', false),
+
+('Reem Salman', 'reem.salman@example.com', '2025-09-01',
+ 'Family Quarterly', 'DEMO-C019', 'W019', true),
+
+('Hamad Sami', 'hamad.sami@example.com', '2025-09-05',
+ 'VIP Annual', 'DEMO-C020', 'W020', true),
+
+-- INCONSISTENT VALUE: lowercase membership plan
+-- Correct reference value is 'Basic Monthly'
+('Amal Ali', 'amal.ali@example.com', '2025-09-10',
+ 'basic monthly', 'DEMO-C021', 'W021', false),
+
+-- INCONSISTENT VALUE: extra spaces in membership plan
+-- Correct reference value is 'Premium Monthly'
+('Faisal Hassan', 'faisal.hassan@example.com', '2025-10-01',
+ ' Premium Monthly ', 'DEMO-C022', 'W022', true),
+
+-- INCONSISTENT VALUE: hyphen instead of a space
+-- Correct reference value is 'Standard Monthly'
+('Lulwa Ahmed', 'lulwa.ahmed@example.com', '2025-10-05',
+ 'Standard-Monthly', 'DEMO-C023', 'W023', true),
+
+-- MISSING VALUE: contact_email
+('Nasser Ali', NULL, '2025-10-10',
+ 'Basic Semiannual', 'DEMO-C024', 'W024', false),
+
+-- MISSING VALUE: contact_email
+('Huda Salman', NULL, '2025-10-15',
+ 'Student Quarterly', 'DEMO-C025', 'W025', true),
+
+-- DUPLICATE RECORD:
+-- Same business information as client_id 4
+-- A different primary key is generated automatically
+('Hala Ali', 'hala.ali@example.com', '2025-04-01',
+ 'Basic Quarterly', 'DEMO-C004', 'W004', true);
+
+
+--- verify clients ---
+
+select *
+from suburb_branch.client
+order by client_id;
+
+
+--------------------------------------------------
+             --- suburb_branch.session ---
+                   --- 25 rows ---
+--------------------------------------------------
+
+insert into suburb_branch.session
+(session_name, session_date, session_time, room_number,
+ duration_minutes, max_spots, inst_id,
+ session_type, target_muscle)
+values
+
+('Morning Yoga', '2026-11-01', '08:00',
+ 101, 60, 25, 1, 'Flexibility', 'Full Body'),
+
+('Cardio Blast', '2026-11-01', '10:00',
+ 102, 45, 30, 2, 'Cardio', 'Full Body'),
+
+('Strength Training', '2026-11-02', '09:00',
+ 103, 60, 20, 3, 'Strength', 'Upper Body'),
+
+('Pilates', '2026-11-02', '11:00',
+ 101, 50, 20, 4, 'Flexibility', 'Core'),
+
+('Morning HIIT', '2026-11-03', '07:00',
+ 102, 45, 20, 5, 'Cardio', 'Full Body'),
+
+('Zumba', '2026-11-03', '17:00',
+ 104, 60, 30, 6, 'Dance', 'Full Body'),
+
+('Boxing Fitness', '2026-11-04', '16:00',
+ 103, 60, 15, 7, 'Cardio', 'Upper Body'),
+
+('Indoor Cycling', '2026-11-04', '10:00',
+ 105, 45, 20, 8, 'Cardio', 'Legs'),
+
+('Aerobics', '2026-11-05', '18:00',
+ 104, 45, 30, 9, 'Cardio', 'Full Body'),
+
+('Flexibility Training', '2026-11-05', '11:00',
+ 101, 45, 20, 10, 'Flexibility', 'Full Body'),
+
+('Weightlifting', '2026-11-06', '09:00',
+ 103, 60, 15, 11, 'Strength', 'Upper Body'),
+
+('Evening Yoga', '2026-11-06', '19:00',
+ 101, 60, 25, 12, 'Flexibility', 'Full Body'),
+
+('CrossFit', '2026-11-07', '09:00',
+ 102, 60, 20, 13, 'Strength', 'Full Body'),
+
+('Core Workout', '2026-11-07', '12:00',
+ 101, 45, 20, 14, 'Strength', 'Core'),
+
+('Functional Fitness', '2026-11-08', '09:00',
+ 103, 60, 20, 15, 'Strength', 'Full Body'),
+
+('Dance Fitness', '2026-11-08', '17:00',
+ 104, 60, 30, 16, 'Dance', 'Full Body'),
+
+('Endurance Training', '2026-11-09', '08:00',
+ 102, 60, 20, 17, 'Cardio', 'Full Body'),
+
+('Meditation', '2026-11-09', '18:00',
+ 101, 45, 25, 18, 'Relaxation', 'Full Body'),
+
+('Circuit Training', '2026-11-10', '09:00',
+ 103, 60, 20, 19, 'Strength', 'Full Body'),
+
+('Mobility Training', '2026-11-10', '12:00',
+ 101, 45, 20, 20, 'Flexibility', 'Full Body'),
+
+-- INCONSISTENT VALUE: lowercase session name
+('cardio express', '2026-11-11', '07:00',
+ 102, 30, 25, 21, 'Cardio', 'Full Body'),
+
+-- INCONSISTENT VALUE: extra spaces in session name
+(' Power Yoga ', '2026-11-11', '09:00',
+ 101, 60, 20, 22, 'Flexibility', 'Full Body'),
+
+('Advanced Pilates', '2026-11-12', '12:00',
+ 101, 50, 18, 23, 'Flexibility', 'Core'),
+
+('Full Body Strength', '2026-11-12', '10:00',
+ 103, 60, 20, 24, 'Strength', 'Full Body'),
+
+('Personal Fitness', '2026-11-13', '09:00',
+ 103, 60, 10, 25, 'Strength', 'Full Body');
+
+
+--- verify sessions ---
+
+select *
+from suburb_branch.session
+order by session_code;
+
+
+--------------------------------------------------
+             --- suburb_branch.checkin ---
+                   --- 30 rows ---
+--------------------------------------------------
+
+insert into suburb_branch.checkin
+(session_name, checkin_date_time, checkin_status,
+ client_id, staff_notes, locker_number)
+values
+
+('Morning Yoga', '2026-11-01 08:00:00',
+ 'checked_in', 1, NULL, 'L001'),
+
+('Cardio Blast', '2026-11-01 10:00:00',
+ 'checked_in', 2, NULL, 'L002'),
+
+('Strength Training', '2026-11-02 09:00:00',
+ 'checked_in', 3, NULL, 'L003'),
+
+('Pilates', '2026-11-02 11:00:00',
+ 'no_show', 4, 'Did not attend', NULL),
+
+('Morning HIIT', '2026-11-03 07:00:00',
+ 'checked_in', 5, NULL, 'L005'),
+
+('Zumba', '2026-11-03 17:00:00',
+ 'checked_in', 6, NULL, 'L006'),
+
+('Boxing Fitness', '2026-11-04 16:00:00',
+ 'denied', 7, 'Access denied', NULL),
+
+('Indoor Cycling', '2026-11-04 10:00:00',
+ 'checked_in', 8, NULL, 'L008'),
+
+('Aerobics', '2026-11-05 18:00:00',
+ 'checked_in', 9, NULL, 'L009'),
+
+('Flexibility Training', '2026-11-05 11:00:00',
+ 'late_cancel', 10, 'Cancelled late', NULL),
+
+('Weightlifting', '2026-11-06 09:00:00',
+ 'checked_in', 11, NULL, 'L011'),
+
+('Evening Yoga', '2026-11-06 19:00:00',
+ 'checked_in', 12, NULL, 'L012'),
+
+('CrossFit', '2026-11-07 09:00:00',
+ 'checked_in', 13, NULL, 'L013'),
+
+('Core Workout', '2026-11-07 12:00:00',
+ 'no_show', 14, 'Did not attend', NULL),
+
+('Functional Fitness', '2026-11-08 09:00:00',
+ 'checked_in', 15, NULL, 'L015'),
+
+('Dance Fitness', '2026-11-08 17:00:00',
+ 'checked_in', 16, NULL, 'L016'),
+
+('Endurance Training', '2026-11-09 08:00:00',
+ 'checked_in', 17, NULL, 'L017'),
+
+('Meditation', '2026-11-09 18:00:00',
+ 'checked_in', 18, NULL, 'L018'),
+
+('Circuit Training', '2026-11-10 09:00:00',
+ 'checked_in', 19, NULL, 'L019'),
+
+('Mobility Training', '2026-11-10 12:00:00',
+ 'checked_in', 20, NULL, 'L020'),
+
+-- INCONSISTENT VALUE: different capitalization
+-- Session table contains 'cardio express'
+('Cardio Express', '2026-11-11 07:00:00',
+ 'checked_in', 21, NULL, 'L021'),
+
+-- INCONSISTENT VALUE: different spacing
+-- Session table contains ' Power Yoga '
+('Power Yoga', '2026-11-11 09:00:00',
+ 'checked_in', 22, NULL, 'L022'),
+
+-- MISSING VALUE: checkin_status
+-- NULL is permitted because checkin_status is nullable
+('Advanced Pilates', '2026-11-12 12:00:00',
+ NULL, 23, NULL, 'L023'),
+
+-- INCONSISTENT VALUE: lowercase session name
+('full body strength', '2026-11-12 10:00:00',
+ 'checked_in', 24, NULL, 'L024'),
+
+-- UNMATCHED SESSION:
+-- This session name does not exist in the session table
+-- Allowed because session_name is free text, not a FK
+('Unknown Fitness Class', '2026-11-13 09:00:00',
+ 'checked_in', 25, NULL, 'L025'),
+
+-- ADDITIONAL CHECK-IN RECORDS:
+-- Existing clients attending other sessions
+
+('Morning HIIT', '2026-11-03 07:00:00',
+ 'checked_in', 1, NULL, 'L026'),
+
+('Evening Yoga', '2026-11-06 19:00:00',
+ 'checked_in', 2, NULL, 'L027'),
+
+('CrossFit', '2026-11-07 09:00:00',
+ 'checked_in', 3, NULL, 'L028'),
+
+-- DUPLICATE BUSINESS RECORD:
+-- Same client, session and timestamp as checkin_id 1
+-- Lowercase session name avoids exact UNIQUE violation
+('morning yoga', '2026-11-01 08:00:00',
+ 'checked_in', 1, NULL, 'L001'),
+
+-- DUPLICATE BUSINESS RECORD:
+-- client_id 26 represents the same person as client_id 4
+-- Same session and timestamp as checkin_id 4
+('Pilates', '2026-11-02 11:00:00',
+ 'no_show', 26, 'Did not attend', NULL);
+
+
+--- verify check-ins ---
+
+select *
+from suburb_branch.checkin
+order by checkin_id;
+
+
+
