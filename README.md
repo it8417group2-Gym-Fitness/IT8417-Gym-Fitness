@@ -4,20 +4,21 @@ Multi-Database Integration for Gym and Fitness Membership (**IT8417 Advanced Clo
 
 ── postgresql/ Member A Noor
 PostgreSQL_Two_Schema.txt
-└── Create Downtown Gym and Suburb Branch PostgreSQL schemas with their tables
+- Create Downtown Gym and Suburb Branch PostgreSQL schemas with their tables
+ 
 PostgreSQL_insert_Data.txt
-└── Populate operational tables with sample data and intentional data quality issues
+- Populate operational tables with sample data and intentional data quality issues
 PostgreSQL_CRUD.txt
-└── Implement CRUD operations for both PostgreSQL schemas
+- Implement CRUD operations for both PostgreSQL schemas
 PostgreSQL_Non-trivial_queries_and_views.txt
-└── Implement reporting queries and attendance summary views
+- Implement reporting queries and attendance summary views
 PostgreSQL_number-recoreds.txt
-Document PostgreSQL setup and tutor access instructions
+- Document PostgreSQL setup and tutor access instructions
 
 ── Diagrams
-ERD_of_Two_ original_Schema.pdf
-ERD_of_Two_ Schema_durning_ETL.pdf
-ERD_of_Two_ Schema_After_ETL.pdf
+- ERD_of_Two_ original_Schema.pdf
+- ERD_of_Two_ Schema_durning_ETL.pdf
+- ERD_of_Two_ Schema_After_ETL.pdf
 
 ── databricks/Member B Rabab
 
