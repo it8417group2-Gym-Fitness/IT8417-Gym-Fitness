@@ -43,7 +43,7 @@ streamlit run streamlit/app.py
 - [Data Reconciliation](databricks/03_Data_Reconciliation.py)
 - [Star Schema](databricks/04_Star_Schema.py)
 - [Analytical Queries](databricks/05_Analytical_Queries.py)
-- 
+  
 ### Diagrams
 - [ETL Workflow](databricks/ETL_Workflow.png)
 - [Star Schema Diagram](databricks/Star_Schema.png)
