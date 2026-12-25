@@ -2,59 +2,35 @@
 
 Multi-Database Integration for Gym and Fitness Membership (**IT8417 Advanced Cloud Databases**).
 
-IT8417-Gym-Fitness
-│
-├── postgresql/ Member A Noor
-│   └──
-│
-│
-├── Diagrams
-│
-│
-│
-│
-│
-├── databricks/Member B Rabab
-│   └── ETL notebooks
-│
-│
-│
-│
-│
-│
-├── Diagrams
-│
-│
-│
-│
-├── mongodb/Member C Jumana
-│   └── MongoDB implementation scripts
-│
-│
-│
-│
-│
-├── pgvector/Member D Malak
-│   └── Vector implementation scripts
-│
-│
-│
-│
-│
-│
-│
-│
-├── streamlit/ Member D Malak
-│   └── Integrated dashboard application
-│
-│
-│
-│
-│
-│
-│
-│
-└── README.md
+── postgresql/ Member A Noor
+
+
+── Diagrams
+
+
+
+── databricks/Member B Rabab
+
+
+
+── Diagrams
+
+
+
+── mongodb/Member C Jumana
+
+
+
+── pgvector/Member D Malak
+
+
+
+
+
+── streamlit/ Member D Malak
+
+
+
 
 
 
