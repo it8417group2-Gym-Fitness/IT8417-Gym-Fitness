@@ -46,8 +46,7 @@ streamlit run streamlit/app.py
 - [Star Schema ERD](./Star_Schema.png)
 - [ETL Workflow](./ETL_Workflow.png)
 
-### Documentation
-- [Member B README and Access Instructions](./Member_B_README.md)
+
 
 ## Member C (MongoDB / NoSQL) Summary
 - Imported 26 members from PostgreSQL (`downtown_gym.member`) preserving `member_id`.
