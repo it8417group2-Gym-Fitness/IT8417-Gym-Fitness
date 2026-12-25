@@ -1,26 +1,35 @@
 # IT8417-Gym-Fitness
 
 Multi-Database Integration for Gym and Fitness Membership (**IT8417 Advanced Cloud Databases**).
+(IT8417 Advanced Cloud Databases – Group 2).
 
-── postgresql/ Member A Noor
-PostgreSQL_Two_Schema.txt
-- Create Downtown Gym and Suburb Branch PostgreSQL schemas with their tables
- 
-PostgreSQL_insert_Data.txt
-- Populate operational tables with sample data and intentional data quality issues
-PostgreSQL_CRUD.txt
-- Implement CRUD operations for both PostgreSQL schemas
-PostgreSQL_Non-trivial_queries_and_views.txt
-- Implement reporting queries and attendance summary views
-PostgreSQL_number-recoreds.txt
-- Document PostgreSQL setup and tutor access instructions
+## 1. PostgreSQL – Member A: Noor Rashed
+
+- PostgreSQL_Two_Schema.txt
+  - Create Downtown Gym and Suburb Branch schemas,
+    tables, relationships and constraints.
+
+- PostgreSQL_insert_Data.txt
+  - Populate operational tables with 237 sample records
+    and intentional data quality issues.
+
+- PostgreSQL_CRUD.txt
+  - Implement CRUD operations for both PostgreSQL schemas.
+
+- PostgreSQL_Non-trivial_queries_and_views.txt
+  - Implement non-trivial queries and attendance reporting views.
+
+- PostgreSQL_number-recoreds.txt
+  - Verify record counts, duplicate records, missing values,
+    inconsistent formats and unmatched session records.
 
 ── Diagrams
 - ERD_of_Two_ original_Schema.pdf
 - ERD_of_Two_ Schema_durning_ETL.pdf
 - ERD_of_Two_ Schema_After_ETL.pdf
 
-── databricks/Member B Rabab
+## 2. Databricks – Member B: Rabab Almakna
+
 
 
 
@@ -28,58 +37,49 @@ PostgreSQL_number-recoreds.txt
 
 
 
-── mongodb/Member C Jumana
+## 3. MongoDB – Member C: Jumana Ali
 
 
 
-── pgvector/Member D Malak
-
-
-
-
-
-── streamlit/ Member D Malak
+## 4. pgvector – Member D: Malak Alateya
 
 
 
 
 
+## 5. Streamlit – Malak Alateya
 
 
 
+## 7. Live Dashboard
 
-
-
-
-
-
-
-
-
-
-
-
-## Live Dashboard
 - **Integrated Streamlit Dashboard:** https://it8417-gym-fitness-integrated.streamlit.app
-  
-## Repository Structure
-- `mongodb/` — Member import, extension, CRUD, aggregation, and indexing scripts
-  - `import_members.py`
-  - `extend_members.py`
-  - `crud_operations.py`
-  - `aggregation.py`
-  - `indexing.py`
-- `mongodb/sync/` — MongoDB → PostgreSQL synchronization (`sync_mongo_to_pg.py`, `requirements.txt`)
-- `streamlit/` — Streamlit dashboard (`app.py`, `requirements.txt`)
-- `streamlit/integrated/` — Member D: Integrated dashboard, pgvector embedding generation, semantic search, and synchronization scripts.
 
-## Platform Access (Tutor / Group)
-- **Supabase PostgreSQL:** Project `it8417-gym-fitness` (`downtown_gym`, `suburb_branch`, `public.member_progress_summary`)
-- **MongoDB Atlas:** Org `it8417's Org`, Project `Project 0`, Cluster `GymFitnessCluster`, Database `gym_fitness`, Collection `member_progress` (unique index `member_id_1`)
-- **Databricks Warehouse:** - [Member B README](databricks/Member_B_README.md)
-  - Schemas: `gym_bronze`, `gym_staging`, `gym_warehouse`
-  - ETL Job: `Gym_ETL_Refresh`
-- **GitHub & Streamlit:** Depersonalized group account credentials provided separately in the submission README.
+## 8. Individual Contributions
+
+Individual contributions are documented through the
+GitHub commit history of each group member.
+
+## 9. Tutor Access
+
+Detailed platform access and execution instructions
+are provided in the separate project solution README.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ## How to Run Locally (No Secrets in Git)
 ```bash
