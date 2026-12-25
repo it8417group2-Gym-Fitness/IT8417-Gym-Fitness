@@ -19,7 +19,9 @@ Multi-Database Integration for Gym and Fitness Membership (**IT8417 Advanced Clo
 ## Platform Access (Tutor / Group)
 - **Supabase PostgreSQL:** Project `it8417-gym-fitness` (`downtown_gym`, `suburb_branch`, `public.member_progress_summary`)
 - **MongoDB Atlas:** Org `it8417's Org`, Project `Project 0`, Cluster `GymFitnessCluster`, Database `gym_fitness`, Collection `member_progress` (unique index `member_id_1`)
-- **Databricks Warehouse:** *(Teammate to add workspace/catalog details)*
+- **Databricks Warehouse:**  [Workspace and Access Instructions](./Member_B_README.md)
+  - Schemas: `gym_bronze`, `gym_staging`, `gym_warehouse`
+  - ETL Job: `Gym_ETL_Refresh`
 - **GitHub & Streamlit:** Depersonalized group account credentials provided separately in the submission README.
 
 ## How to Run Locally (No Secrets in Git)
