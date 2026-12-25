@@ -19,7 +19,7 @@ Multi-Database Integration for Gym and Fitness Membership (**IT8417 Advanced Clo
 ## Platform Access (Tutor / Group)
 - **Supabase PostgreSQL:** Project `it8417-gym-fitness` (`downtown_gym`, `suburb_branch`, `public.member_progress_summary`)
 - **MongoDB Atlas:** Org `it8417's Org`, Project `Project 0`, Cluster `GymFitnessCluster`, Database `gym_fitness`, Collection `member_progress` (unique index `member_id_1`)
-- **Databricks Warehouse:**  [Workspace and Access Instructions](./Member_B_README.md)
+- **Databricks Warehouse:** - [Member B README](databricks/Member_B_README.md)
   - Schemas: `gym_bronze`, `gym_staging`, `gym_warehouse`
   - ETL Job: `Gym_ETL_Refresh`
 - **GitHub & Streamlit:** Depersonalized group account credentials provided separately in the submission README.
@@ -38,16 +38,15 @@ streamlit run streamlit/app.py
 ## Member B - Databricks Analytical Data Warehouse
 
 ### Source Code
-- [01 - Bronze Layer](./01_Bronze_Layer.py)
-- [02 - Staging Layer](./02_Staging_Layer.py)
-- [03 - Data Reconciliation](./03_Data_Reconciliation.py)
-- [04 - Star Schema](./04_Star_Schema.py)
-- [05 - Analytical Queries](./05_Analytical_Queries.py)
-
+- [Bronze Layer](databricks/01_Bronze_Layer.py)
+- [Staging Layer](databricks/02_Staging_Layer.py)
+- [Data Reconciliation](databricks/03_Data_Reconciliation.py)
+- [Star Schema](databricks/04_Star_Schema.py)
+- [Analytical Queries](databricks/05_Analytical_Queries.py)
+- 
 ### Diagrams
-- [Star Schema ERD](./Star_Schema.png)
-- [ETL Workflow](./ETL_Workflow.png)
-
+- [ETL Workflow](databricks/ETL_Workflow.png)
+- [Star Schema Diagram](databricks/Star_Schema.png)
 
 
 ## Member C (MongoDB / NoSQL) Summary
