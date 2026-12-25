@@ -33,6 +33,21 @@ Set environment variables / `.streamlit/secrets.toml` locally (`MONGODB_URI`, `M
 python mongodb/sync/sync_mongo_to_pg.py
 streamlit run streamlit/app.py
 ```
+## Member B - Databricks Analytical Data Warehouse
+
+### Source Code
+- [01 - Bronze Layer](./01_Bronze_Layer.py)
+- [02 - Staging Layer](./02_Staging_Layer.py)
+- [03 - Data Reconciliation](./03_Data_Reconciliation.py)
+- [04 - Star Schema](./04_Star_Schema.py)
+- [05 - Analytical Queries](./05_Analytical_Queries.py)
+
+### Diagrams
+- [Star Schema ERD](./Star_Schema.png)
+- [ETL Workflow](./ETL_Workflow.png)
+
+### Documentation
+- [Member B README and Access Instructions](./Member_B_README.md)
 
 ## Member C (MongoDB / NoSQL) Summary
 - Imported 26 members from PostgreSQL (`downtown_gym.member`) preserving `member_id`.
