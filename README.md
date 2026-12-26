@@ -24,9 +24,12 @@ Multi-Database Integration for Gym and Fitness Membership (**IT8417 Advanced Clo
     inconsistent formats and unmatched session records.
 
 ── Diagrams
-- ERD_of_Two_ original_Schema.pdf
-- ERD_of_Two_ Schema_durning_ETL.pdf
-- ERD_of_Two_ Schema_After_ETL.pdf
+- [Original PostgreSQL ERD](postgresql/ERD_of_Two_original_Schema.pdf)
+    -  Original operational database schemas and relationships.
+- [ERD During ETL](postgresql/ERD_of_Two_Schema_durning_ETL.pdf)
+    -  Operational schemas highlighting columns excluded during ETL.
+- [ERD After ETL](postgresql/ERD_of_Two_Schema_After_ETL.pdf)
+    - Integrated Databricks warehouse star schema.
 
 ## 2. Databricks – Member B: Rabab Almakna
 
