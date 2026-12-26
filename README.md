@@ -70,9 +70,9 @@ Multi-Database Integration for Gym and Fitness Membership (**IT8417 Advanced Clo
 
 ## MongoDB Atlas – Login Details
 
-Username: it8417group2_db_user
-Password: 2DNd9TcmLPwvWz48
-Access Link: MongoDB Atlas
+- **Username:** it8417group2_db_user
+- **Password:** 2DNd9TcmLPwvWz48
+- **Access Link:** [MongoDB Atlas](https://cloud.mongodb.com/v2/6b28bc19f35d92560b46fa37#/clusters)
 
 ## Project Overview
 
