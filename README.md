@@ -154,6 +154,9 @@ Users can:
 - Add new workouts
 - Save workout information to MongoDB
 
+## MongoDB Database Design
+MongoDB uses a document-based structure to store member workout progress. Each member has a document identified by their original PostgreSQL member ID. The documents include workout logs, ratings, reviews, kudos, and trainer notes. This design allows workout information to be stored and updated without changing the original PostgreSQL database structure.
+
 ## Conclusion
 
 My MongoDB contribution supports the Gym & Fitness
