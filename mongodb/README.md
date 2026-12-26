@@ -7,6 +7,12 @@
 **Member:** Jumana Ali  
 **Role:** MongoDB NoSQL Database and Progress Synchronization
 
+## MongoDB Atlas – Login Details
+
+- **Username:** it8417group2_db_user
+- **Password:** 2DNd9TcmLPwvWz48
+- **Access Link:** [MongoDB Atlas](https://cloud.mongodb.com/v2/6b28bc19f35d92560b46fa37#/clusters)
+  
 ## Project Overview
 
 For my part of the project, I used MongoDB Atlas to
