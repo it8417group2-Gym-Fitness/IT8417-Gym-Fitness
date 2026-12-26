@@ -5,21 +5,21 @@ Multi-Database Integration for Gym and Fitness Membership (**IT8417 Advanced Clo
 
 ## 1. PostgreSQL – Member A: Noor Rashed
 
-- PostgreSQL_Two_Schema.txt
+- [Schema Creation](postgresql/PostgreSQL_Two_Schema.txt)
   - Create Downtown Gym and Suburb Branch schemas,
     tables, relationships and constraints.
 
-- PostgreSQL_insert_Data.txt
+- [Sample Data](postgresql/PostgreSQL_insert_Data.txt)
   - Populate operational tables with 237 sample records
     and intentional data quality issues.
 
-- PostgreSQL_CRUD.txt
+- [CRUD Operations](postgresql/PostgreSQL_CRUD.txt)
   - Implement CRUD operations for both PostgreSQL schemas.
 
-- PostgreSQL_Non-trivial_queries_and_views.txt
+- [Queries and Views](postgresql/PostgreSQL_Non-trivial_queries_and_views.txt)
   - Implement non-trivial queries and attendance reporting views.
 
-- PostgreSQL_number-recoreds.txt
+- [Data Verification](postgresql/PostgreSQL_number-recoreds.txt)
   - Verify record counts, duplicate records, missing values,
     inconsistent formats and unmatched session records.
 
