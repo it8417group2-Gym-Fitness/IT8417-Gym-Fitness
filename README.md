@@ -140,9 +140,7 @@ The synchronization transfers:
 - Average workout rating
 - Kudos count
 
-I tested the synchronization twice and confirmed
-that 26 member summaries were synchronized without
-creating duplicate records.
+I tested the MongoDB-to-PostgreSQL synchronization twice. Both tests successfully synchronized all 26 member summaries without creating duplicate records.
 
 ## Streamlit Dashboard Integration
 
