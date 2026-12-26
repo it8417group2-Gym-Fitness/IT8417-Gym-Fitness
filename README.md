@@ -33,10 +33,28 @@ Multi-Database Integration for Gym and Fitness Membership (**IT8417 Advanced Clo
 
 ## 2. Databricks – Member B: Rabab Almakna
 
+- [Bronze Layer](databricks/01_Bronze_Layer.py)
+  - Extract 237 records from nine PostgreSQL tables.
 
+- [Staging Layer](databricks/02_Staging_Layer.py)
+  - Clean the data, remove duplicates, handle missing values and exclude 18 unnecessary columns.
 
+- [Data Reconciliation](databricks/03_Data_Reconciliation.py)
+  - Standardize and combine data from both gym branches.
 
-── Diagrams
+- [Star Schema](databricks/04_Star_Schema.py)
+  - Create one fact table and five dimension tables for attendance analysis.
+
+- [Analytical Queries](databricks/05_Analytical_Queries.py)
+  - Validate data quality and analyze branch attendance, popular classes and membership plans.
+
+— Diagrams
+
+- [Star Schema ERD](databricks/Star_Schema.png)
+  - Shows the fact table, five dimension tables and their relationships.
+
+- [ETL Workflow](databricks/ETL_Workflow.png)
+  - Shows the data flow from PostgreSQL through the Bronze, Staging, Reconciliation and Warehouse layers.
 
 
 
