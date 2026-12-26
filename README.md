@@ -148,7 +148,6 @@ creating duplicate records.
 
 My MongoDB work was integrated into the group's
 Streamlit dashboard.
-
 Users can:
 - View gym members
 - Select a member
