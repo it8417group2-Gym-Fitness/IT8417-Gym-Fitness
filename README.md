@@ -65,8 +65,14 @@ Multi-Database Integration for Gym and Fitness Membership (**IT8417 Advanced Clo
 
 **Project:** Gym & Fitness Membership System  
 **Group:** Group 2  
-**Member:** Jumana Ali  
+**Responsible Member:** Jumana Ali  
 **Role:** MongoDB NoSQL Database and Progress Synchronization
+
+## MongoDB Atlas – Login Details
+
+Username: it8417group2_db_user
+Password: 2DNd9TcmLPwvWz48
+Access Link: MongoDB Atlas
 
 ## Project Overview
 
